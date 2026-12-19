@@ -1,0 +1,842 @@
+
+
+
+
+
+.sms-mode .sms-topic {
+  --sms-sidebar-width:224px;
+  --sms-gap:20px;
+  --sms-avatar-min:120px;
+  --sms-avatar-max:320px;
+  display:grid;
+  grid-template-columns:var(--sms-sidebar-width) minmax(0,1fr);
+  grid-template-rows:max-content auto auto;
+  column-gap:var(--sms-gap);
+  row-gap:15px;
+  align-items:start;
+}
+
+.sms-mode .sms-topic > .sms-layout {
+  display:contents;
+}
+
+.sms-mode .sms-topic > .page-title {
+  grid-column:2;
+  grid-row:1;
+  width:100%;
+  margin:0;
+  padding:0;
+  align-self:start;
+  text-align:center;
+}
+
+.sms-mode .sms-topic > .poster-list {
+  display:none;
+}
+
+.sms-mode .sms-topic > .poll {
+  grid-column:1 / -1;
+}
+
+.sms-mode .sms-topic .sms-sidebar {
+  grid-column:1;
+  grid-row:1 / 4;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:max-content minmax(0,1fr);
+  gap:8px;
+  align-self:stretch;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:10px;
+  background:var(--neutral);
+  border:var(--border);
+  border-radius:12px;
+  overflow:visible;
+}
+
+.sms-mode .sms-stat {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  padding:8px 4px;
+  background:var(--neutralDark);
+  border-radius:6px;
+  font-size:10px;
+  white-space:nowrap;
+}
+
+.sms-mode .sms-stat strong {
+  padding:2px 4px;
+  background:var(--neutralDarker);
+  color:var(--contrastLight);
+  border-radius:4px;
+  font-size:11px;
+}
+
+.sms-mode .sms-side-title,.sms-mode .sms-history-stat {
+  display:none;
+}
+
+.sms-mode .sms-users {
+  grid-column:1 / -1;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:10px;
+  min-width:0;
+  min-height:0;
+  overflow:visible;
+}
+
+.sms-mode .sms-profile {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  flex:1 1 auto;
+  width:100%;
+  height:auto;
+  min-height:0;
+  padding:0;
+  background:var(--neutralDark);
+  border:var(--border);
+  border-radius:10px;
+  text-decoration:none;
+  overflow:visible;
+}
+
+.sms-mode .sms-profile:hover,.sms-mode .sms-profile:focus-visible {
+  z-index:30;
+}
+
+.sms-mode .sms-profile img {
+  display:block;
+  flex:1 1 var(--sms-avatar-min);
+  width:100%;
+  height:var(--sms-avatar-min);
+  min-height:var(--sms-avatar-min);
+  max-height:var(--sms-avatar-max);
+  object-fit:cover;
+  object-position:center;
+  border-radius:9px 9px 0 0;
+}
+
+.sms-mode .sms-profile .sms-profile-info {
+  position:static;
+  flex-shrink:0;
+  width:100%;
+  max-width:none;
+  padding:10px;
+  background:transparent;
+  color:var(--textColor);
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  transform:none;
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+
+.sms-mode .sms-profile-info > strong {
+  display:block;
+  margin-bottom:6px;
+  padding-bottom:6px;
+  border-bottom:var(--border);
+  color:var(--contrastLight);
+  font-size:var(--normal-size);
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+
+.sms-mode .sms-profile-field {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:8px;
+  padding:4px 0;
+  font-size:var(--little-size);
+  overflow-wrap:anywhere;
+}
+
+.sms-mode .sms-profile-field span {
+  position:static;
+  padding:0;
+  background:transparent;
+  border:0;
+  transform:none;
+  color:inherit;
+  font-size:inherit;
+  font-weight:400;
+  white-space:normal;
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+
+.sms-mode .sms-profile-field b {
+  text-align:right;
+}
+
+.sms-mode .sms-users:has(> .sms-profile:nth-child(3)) .sms-profile .sms-profile-info {
+  position:absolute;
+  top:50%;
+  left:calc(100% + 12px);
+  bottom:auto;
+  width:max-content;
+  max-width:240px;
+  padding:12px;
+  background:var(--neutral);
+  color:var(--textColor);
+  border:var(--border);
+  border-radius:10px;
+  box-shadow:var(--shadowBox);
+  transform:translateY(-50%) translateX(-5px);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  z-index:30;
+  transition:opacity .2s,transform .2s,visibility .2s;
+}
+
+.sms-mode .sms-users:has(> .sms-profile:nth-child(3)) .sms-profile:hover .sms-profile-info,.sms-mode .sms-users:has(> .sms-profile:nth-child(3)) .sms-profile:focus-visible .sms-profile-info {
+  opacity:1;
+  visibility:visible;
+  transform:translateY(-50%) translateX(0);
+}
+
+.sms-mode .sms-topic .sms-conversation {
+  grid-column:2;
+  grid-row:2;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-width:0;
+  margin:0;
+}
+
+.sms-mode .sms-stream {
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  min-height:180px;
+  max-height:68vh;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overflow-anchor:none;
+  padding:8px 10px 12px;
+}
+
+.sms-mode .sms-stream > .post_row {
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto auto;
+  gap:3px;
+  align-self:flex-start;
+  flex-shrink:0;
+  width:fit-content;
+  max-width:calc(85% - 48px);
+  min-width:0;
+  margin:0 0 0 48px;
+  padding:0;
+  background:transparent;
+  border:0;
+  border-radius:0;
+}
+
+.sms-mode .sms-stream .post_profile {
+  grid-column:1;
+  grid-row:1;
+  width:auto;
+  padding:0;
+  margin:0;
+  border:0;
+  text-align:left;
+}
+
+.sms-mode .sms-stream .post_profile center {
+  text-align:inherit;
+}
+
+.sms-mode .sms-stream .post_pseudo {
+  display:block;
+  font-size:var(--little-size);
+  font-weight:700;
+}
+
+.sms-mode .sms-stream .post_avatar {
+  position:absolute;
+  left:-48px;
+  bottom:17px;
+  width:38px;
+  height:38px;
+}
+
+.sms-mode .sms-stream .post_avatar img {
+  display:block;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.sms-mode .sms-stream .post_profile br,.sms-mode .sms-stream .post_rank,.sms-mode .sms-stream .presence,.sms-mode .sms-stream .post_userinfo,.sms-mode .sms-stream .post_contact,.sms-mode .sms-stream .signature_div {
+  display:none;
+}
+
+.sms-mode .sms-stream .post_message {
+  grid-column:1;
+  grid-row:2;
+  min-width:0;
+  padding:12px 16px;
+  background:var(--neutralDarker);
+  color:var(--textColor);
+  border-radius:18px 18px 18px 4px;
+  overflow-wrap:anywhere;
+}
+
+.sms-mode .sms-stream .post_message img,.sms-mode .sms-stream .post_message video {
+  max-width:100%;
+}
+
+.sms-mode .sms-stream .post_details {
+  grid-column:1;
+  grid-row:3;
+  display:flex!important;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:flex-start;
+  gap:5px 8px;
+  width:auto;
+  padding:3px 0!important;
+  border:0;
+  font-size:11px;
+  opacity:.8;
+}
+
+.sms-mode .sms-stream .post_date {
+  flex:0 0 100%;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:11px;
+}
+
+.sms-mode .sms-stream .post_date a {
+  font-size:0!important;
+  text-decoration:none;
+}
+
+.sms-mode .sms-stream .post_date a::after {
+  content:"#";
+  font-size:15px;
+  font-weight:700;
+  color:var(--accentClr);
+}
+
+/* Actions des messages */
+.sms-mode .sms-stream .edition-buttons, .sms-mode .sms-stream .profile-icons {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.sms-mode .sms-stream .edition-buttons :is(.btn-quote, .btn-edit, .btn-delete, .btn-ip), .sms-mode .sms-stream .profile-icons :is(.btn-quote, .btn-edit, .btn-delete, .btn-ip) a {
+  display: grid !important;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0 !important;
+  font-size: 0 !important;
+  color: var(--textColor);
+  background: transparent;
+  border-radius: 6px;
+}
+
+.sms-mode .sms-stream .edition-buttons :is(.btn-quote, .btn-edit, .btn-delete, .btn-ip)::before, .sms-mode .sms-stream .profile-icons :is(.btn-quote, .btn-edit, .btn-delete, .btn-ip) a::before {
+  display: inline-block;
+  font-family: "bootstrap-icons" !important;
+  font-size: 16px !important;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+  mask: none !important;
+  -webkit-mask: none !important;
+}
+
+/* TAG DES SMS */
+
+.sms-mode .sms-stream .edition-buttons .btn-tag {
+  display: grid !important;
+  place-items: center;
+
+  width: 28px;
+  height: 28px;
+  padding: 0 !important;
+
+  font-size: 0 !important;
+  color: var(--textColor);
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sms-mode .sms-stream .edition-buttons .btn-tag::before {
+  content: "@" !important;
+
+  font-family: var(--font, sans-serif) !important;
+  font-size: 18px !important;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.sms-mode .sms-stream .edition-buttons .btn-tag:hover {
+  background: var(--neutralDarker);
+  color: var(--accentClr);
+}
+
+.sms-mode .sms-stream .edition-buttons .btn-quote::before, .sms-mode .sms-stream .profile-icons .btn-quote a::before {
+  content: "\f6b0" !important;
+}
+
+.sms-mode .sms-stream .edition-buttons .btn-edit::before, .sms-mode .sms-stream .profile-icons .btn-edit a::before {
+  content: "\f4cb" !important;
+}
+
+.sms-mode .sms-stream .edition-buttons .btn-delete::before, .sms-mode .sms-stream .profile-icons .btn-delete a::before {
+  content: "\f5de" !important;
+}
+
+.sms-mode .sms-stream .edition-buttons .btn-ip::before, .sms-mode .sms-stream .profile-icons .btn-ip a::before {
+  content: "\f53f" !important;
+}
+
+.sms-mode .sms-stream .edition-buttons :is(.btn-quote, .btn-edit, .btn-delete, .btn-ip):hover, .sms-mode .sms-stream .profile-icons :is(.btn-quote, .btn-edit, .btn-delete, .btn-ip) a:hover {
+  background: var(--neutralDarker);
+  color: var(--accentClr);
+}
+
+.sms-mode .sms-stream .edition-buttons a[href=""], .sms-mode .sms-stream .profile-icons a[href=""], .sms-mode .sms-stream .profile-icons li:empty {
+  display: none !important;
+}
+
+.sms-mode .sms-stream .like_button {
+  margin:0;
+}
+
+.sms-mode .sms-stream .rep-button {
+  padding:4px 7px;
+  font-size:11px;
+}
+
+.sms-mode .pagination,.sms-mode .pag-img {
+  display:none!important;
+}
+
+.sms-mode .sms-stream .post_row.sms-own {
+  align-self:flex-end;
+  margin:0 48px 0 0;
+}
+
+.sms-mode .sms-stream .sms-own .post_profile {
+  text-align:right;
+}
+
+.sms-mode .sms-stream .sms-own .post_avatar {
+  left:auto;
+  right:-48px;
+}
+
+.sms-mode .sms-stream .sms-own .post_message {
+  background:var(--accentClrDark);
+  color:#fff;
+  border-radius:18px 18px 4px 18px;
+}
+
+.sms-mode .sms-stream .sms-own .post_details {
+  justify-content:flex-end;
+}
+
+.sms-mode .sms-stream .sms-own .post_date {
+  justify-content:flex-end;
+}
+
+.sms-mode .sms-older,.sms-mode .sms-jump {
+  align-self:center;
+  cursor:pointer;
+  background:var(--neutralDarker);
+  color:var(--textColor);
+  border-radius:20px;
+}
+
+.sms-mode .sms-older[hidden],.sms-mode .sms-jump[hidden] {
+  display:none!important;
+}
+
+.sms-mode .sms-load-status,.sms-mode .sms-send-status {
+  font-size:var(--little-size);
+  text-align:center;
+}
+
+.sms-mode .sms-load-status:empty,.sms-mode .sms-send-status:empty {
+  display:none;
+}
+
+.sms-mode .sms-cooldown {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:35px;
+  margin-left:8px;
+  padding:5px 9px;
+  background:var(--neutralDarker);
+  color:var(--textColor);
+  border:var(--border);
+  border-radius:6px;
+  font-size:var(--little-size);
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  vertical-align:middle;
+}
+
+.sms-mode .sms-cooldown[hidden] {
+  display:none!important;
+}
+
+.sms-mode #quickreply_content [name="post"]:disabled {
+  opacity:.4!important;
+  cursor:not-allowed!important;
+  filter:grayscale(1);
+}
+
+.sms-mode .sms-topic {
+  padding-bottom:10px!important;
+}
+
+.sms-mode .sms-topic > #quickreply_content {
+  grid-column:2;
+  grid-row:3;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:10px 0 0;
+  align-self:start;
+  border-top:var(--border);
+  background:transparent;
+  overflow:visible;
+}
+
+.sms-mode #quickreply_content.sms-compose-ready {
+  display:block;
+}
+
+.sms-mode .sms-compose-ready > .h3,.sms-mode .sms-compose-ready > br,.sms-mode .sms-compose-ready form > br {
+  display:none;
+}
+
+.sms-mode #quickreply_content form {
+  position:relative;
+  width:100%;
+  min-width:0;
+  margin:0;
+  overflow:visible;
+}
+
+.sms-mode #quickreply_content.sms-compose-ready form {
+  height:var(--sms-input-height,44px)!important;
+  min-height:0!important;
+  padding-bottom:0!important;
+  margin-bottom:0!important;
+  overflow:visible!important;
+}
+
+.sms-mode #quickreply_content #textarea_content {
+  position:relative;
+  width:100%!important;
+  min-width:0;
+  margin:0!important;
+  padding:0;
+  overflow:visible;
+}
+
+.sms-mode .sms-compose-ready .sceditor-container {
+  position:relative!important;
+  width:100%!important;
+  height:var(--sms-input-height,44px)!important;
+  min-height:44px!important;
+  max-height:none!important;
+  padding:0!important;
+  margin:0!important;
+  box-sizing:border-box;
+  background:var(--neutralDark);
+  border:var(--border);
+  border-radius:12px;
+  overflow:visible!important;
+}
+
+.sms-mode .sms-compose-ready .sceditor-container:focus-within {
+  border-color:var(--accentClr);
+}
+
+.sms-mode .sms-compose-ready .sceditor-container > iframe,.sms-mode .sms-compose-ready .sceditor-container > textarea {
+  position:static!important;
+  display:block;
+  float:none!important;
+  width:calc(100% - 78px)!important;
+  height:var(--sms-input-height,44px)!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0;
+  box-sizing:border-box;
+  background:transparent;
+  border:0!important;
+  resize:none;
+  outline:none;
+}
+
+.sms-mode .sms-compose-ready .sceditor-container > textarea {
+  background:transparent!important;
+  padding:10px 12px!important;
+  color:var(--textColor);
+  font:inherit;
+  font-size:16px;
+  line-height:22px;
+  font-weight:100;
+}
+
+.sms-mode .sms-compose-ready .sceditor-container.wysiwygMode > textarea,.sms-mode .sms-compose-ready .sceditor-container.sourceMode > iframe,.sms-mode .sms-compose-ready .sceditor-grip,.sms-mode .sms-compose-ready .sceditor-resize-cover {
+  display:none!important;
+}
+
+.sms-mode .sms-compose-ready .sceditor-toolbar {
+  position:absolute!important;
+  top:calc(100% + 6px)!important;
+  bottom:auto!important;
+  left:0!important;
+  right:0!important;
+  width:100%!important;
+  height:auto!important;
+  margin:0!important;
+  padding:8px!important;
+  box-sizing:border-box;
+  background:var(--neutral);
+  border:var(--border);
+  border-radius:12px;
+  box-shadow:var(--shadowBox);
+  z-index:100;
+  visibility:hidden;
+  opacity:0;
+  pointer-events:none;
+}
+
+.sms-mode .sms-compose-ready.sms-compose-open .sceditor-toolbar {
+  visibility:visible;
+  opacity:1;
+  pointer-events:auto;
+}
+
+.sms-mode .sms-compose-ready .sceditor-group {
+  margin:2px!important;
+}
+
+.sms-mode .sms-compose-actions {
+  position:absolute;
+  top:6px;
+  right:8px;
+  transform:none;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  z-index:2;
+}
+
+.sms-mode .sms-compose-actions button {
+  display:grid;
+  place-items:center;
+  width:30px;
+  height:30px;
+  padding:4px!important;
+  background:transparent;
+  border:0;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.sms-mode .sms-compose-actions svg {
+  display:block;
+  width:100%;
+  height:100%;
+}
+
+.sms-mode .sms-compose-send {
+  color:var(--accentClr);
+}
+
+.sms-mode .sms-compose-actions button:hover {
+  background:var(--neutralDarker);
+}
+
+.sms-mode .sms-native-submit {
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:hidden!important;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+
+.sms-mode #quickreply_content .sms-send-status {
+  position:absolute;
+  top:100%;
+  left:0;
+  width:100%;
+  margin:4px 0 0;
+  text-align:center;
+  font-size:var(--little-size);
+}
+
+.sms-mode #quickreply_content .sms-compose-emoji {
+  display:none!important;
+}
+
+.sms-mode #quickreply_content .sceditor-container > iframe,.sms-mode #quickreply_content .sceditor-container > textarea {
+  width:calc(100% - 82px)!important;
+  pointer-events:auto!important;
+}
+
+.sms-mode #quickreply_content .sceditor-toolbar {
+  z-index:100!important;
+}
+
+.sms-mode #quickreply_content button.toggle-panel {
+  position:absolute!important;
+  top:6px;
+  right:44px;
+  display:grid!important;
+  place-items:center;
+  width:30px!important;
+  height:30px;
+  margin:0!important;
+  padding:4px!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:6px;
+  color:var(--accentClr);
+  font-size:0!important;
+  line-height:1;
+  cursor:pointer;
+  z-index:101;
+}
+
+.sms-mode #quickreply_content button.toggle-panel i {
+  display:none;
+}
+
+.sms-mode #quickreply_content button.toggle-panel::before {
+  content:"/>";
+  font:700 16px monospace;
+}
+
+.sms-mode #quickreply_content button.toggle-panel:hover {
+  background:var(--neutralDarker)!important;
+}
+
+.sms-mode #quickreply_content .editor-panel {
+  position:absolute;
+  bottom:calc(100% + 6px);
+  top:auto;
+  left:0;
+  right:0;
+  width:100%;
+  margin:0!important;
+  padding:12px!important;
+  box-sizing:border-box;
+  background:var(--neutral);
+  border:var(--border);
+  border-radius:12px;
+  z-index:110;
+}
+
+.sms-mode #quickreply_content .editor-panel .panel-content {
+  width:100%;
+}
+
+.sms-mode .post_signature{display:none!important}
+
+@media (max-width: 700px) {
+  .sms-mode .sms-topic {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto auto auto;
+    gap:12px;
+  }
+
+  .sms-mode .sms-topic > .page-title {
+    grid-column:1;
+    grid-row:1;
+    margin:0;
+  }
+
+  .sms-mode .sms-topic .sms-sidebar {
+    grid-column:1;
+    grid-row:2;
+    grid-template-rows:auto auto;
+    align-self:start;
+  }
+
+  .sms-mode .sms-stat {
+    font-size:12px;
+  }
+
+  .sms-mode .sms-profile {
+    flex:none;
+  }
+
+  .sms-mode .sms-profile img {
+    flex:none;
+    height:var(--sms-avatar-min);
+  }
+
+  .sms-mode .sms-users:has(> .sms-profile:nth-child(3)) .sms-profile .sms-profile-info {
+    top:50%;
+    left:50%;
+    max-width:90%;
+    transform:translate(-50%,-50%);
+  }
+
+  .sms-mode .sms-users:has(> .sms-profile:nth-child(3)) .sms-profile:hover .sms-profile-info,.sms-mode .sms-users:has(> .sms-profile:nth-child(3)) .sms-profile:focus-visible .sms-profile-info {
+    transform:translate(-50%,-50%);
+  }
+
+  .sms-mode .sms-topic .sms-conversation {
+    grid-column:1;
+    grid-row:3;
+  }
+
+  .sms-mode .sms-stream {
+    max-height:65vh;
+    padding-left:3px;
+    padding-right:3px;
+  }
+
+  .sms-mode .sms-topic > #quickreply_content {
+    grid-column:1;
+    grid-row:4;
+    padding-top:8px;
+  }
+}
+  
+  
+  
