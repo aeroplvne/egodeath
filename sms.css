@@ -1,5 +1,16 @@
 
 
+/* MES MESSAGES ET CEUX DES AUTRES PARTICIPANTS */
+
+.sms-mode .sms-stream .sms-own .post_message,
+.sms-mode .sms-stream .post_message {
+    background: var(--neutral);
+    color: var(--textColor);
+    box-shadow: 0 0 5px 
+color-mix(in srgb, var(--sms-color, #555) var(--sms-glow-opacity), transparent), 0 0 7px 
+color-mix(in srgb, var(--sms-color, #555) var(--sms-glow-opacity), transparent), 0 0 10px 
+color-mix(in srgb, var(--sms-color, #555) var(--sms-glow-opacity), transparent);
+}
 
 
 
