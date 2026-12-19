@@ -311,7 +311,7 @@ color-mix(in srgb, var(--aura) 40%, transparent);
   grid-row:2;
   min-width:0;
   padding:12px 16px;
-  background:var(--neutralDarker);
+  background:var(--neutral);
   color:var(--textColor);
   border-radius:18px 18px 18px 4px;
   overflow-wrap:anywhere;
@@ -477,7 +477,7 @@ color-mix(in srgb, var(--aura) 40%, transparent);
 }
 
 .sms-mode .sms-stream .sms-own .post_message {
-  background:var(--accentClrDark);
+  background:var(--neutral);
   color:#fff;
   border-radius:18px 18px 4px 18px;
 }
