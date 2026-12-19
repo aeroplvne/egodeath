@@ -280,6 +280,7 @@ color-mix(in srgb, var(--aura) 20%, transparent);
   outline-offset: 2px;
     outline: 1px solid 
 color-mix(in srgb, var(--aura) 40%, transparent);
+      border-radius: 50%;
 }
 
 .sms-mode .sms-stream .post_avatar img {
