@@ -398,6 +398,28 @@ color-mix(in srgb, var(--aura) 25%, var(--cate-bg));
   -webkit-mask: none !important;
 }
 
+/* Masquer les boutons par défaut */
+.sms-mode .sms-stream .post_row .edition-buttons {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+
+/* Afficher au survol du message */
+.sms-mode .sms-stream .post_row:hover .edition-buttons,
+.sms-mode .sms-stream .post_row:focus-within .edition-buttons {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Toujours accessibles sur mobile */
+@media (hover: none) {
+  .sms-mode .sms-stream .post_row .edition-buttons {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
 /* TAG DES SMS */
 
 .sms-mode .sms-stream .edition-buttons .btn-tag {
@@ -470,6 +492,7 @@ color-mix(in srgb, var(--aura) 25%, var(--cate-bg));
 .sms-mode .sms-stream .post_row.sms-own {
   align-self:flex-end;
   margin:0 48px 0 0;
+    color: var(--textColor);
 }
 
 .sms-mode .sms-stream .sms-own .post_profile {
