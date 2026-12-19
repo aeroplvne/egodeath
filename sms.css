@@ -292,6 +292,8 @@ color-mix(in srgb, var(--aura) 20%, transparent);
     outline: 1px solid 
 color-mix(in srgb, var(--aura) 40%, transparent);
       border-radius: 50%;
+    background: 
+color-mix(in srgb, var(--aura) 25%, var(--cate-bg));
 }
 
 .sms-mode .sms-stream .post_avatar img {
@@ -300,6 +302,9 @@ color-mix(in srgb, var(--aura) 40%, transparent);
   height:38px;
   border-radius:50%;
   object-fit:cover;
+    filter: grayscale(100%) contrast(85%);
+    mix-blend-mode: hard-light;
+    opacity: 1;
 }
 
 .sms-mode .sms-stream .post_profile br,.sms-mode .sms-stream .post_rank,.sms-mode .sms-stream .presence,.sms-mode .sms-stream .post_userinfo,.sms-mode .sms-stream .post_contact,.sms-mode .sms-stream .signature_div {
