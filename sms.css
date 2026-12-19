@@ -492,7 +492,7 @@ color-mix(in srgb, var(--aura) 25%, var(--cate-bg));
 .sms-mode .sms-stream .post_row.sms-own {
   align-self:flex-end;
   margin:0 48px 0 0;
-    color: var(--textColor);
+  
 }
 
 .sms-mode .sms-stream .sms-own .post_profile {
@@ -506,7 +506,7 @@ color-mix(in srgb, var(--aura) 25%, var(--cate-bg));
 
 .sms-mode .sms-stream .sms-own .post_message {
   background:var(--neutral);
-  color:#fff;
+    color: var(--textColor);
   border-radius:18px 18px 4px 18px;
 }
 
