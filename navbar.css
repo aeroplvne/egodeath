@@ -113,7 +113,7 @@ color-mix(in srgb, var(--navaura) 20%, transparent);
   anchor-name: --myface;
 
   img {
-    border-radius: 50%;
+    border-radius: 50%!important;
   }
 }
 
