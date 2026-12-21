@@ -1,0 +1,1054 @@
+/* =========================================
+   BARRE DE NAVIGATION
+========================================= */
+
+.navbar {
+    position: fixed;
+    width: 800px;
+    margin-left: -400px;
+    background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--nav-bg-1) var(--nav-opacity), transparent),
+    color-mix(in srgb, var(--nav-bg-2) var(--nav-opacity), transparent));
+    z-index: 999;
+    left: 50%;
+    top: 10px;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px;
+    overflow: visible !important;
+    outline: var(--border);
+    outline-offset: 2px;
+    border-radius: 20px;
+    backdrop-filter: blur(25px)!important;
+    -webkit-backdrop-filter: blur(25px)!important;
+    box-shadow: 0 0 3px 
+color-mix(in srgb, var(--navaura) 40%, transparent), 0 0 8px 
+color-mix(in srgb, var(--navaura) 30%, transparent), 0 0 11px 
+color-mix(in srgb, var(--navaura) 20%, transparent);
+}
+
+
+/* =========================================
+   SIDEBAR INTÉGRÉE À LA NAVBAR
+========================================= */
+
+.navbar > .sidebar {
+  position: absolute !important;
+  inset: auto !important;
+  right: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%);
+
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+
+  width: auto !important;
+  height: auto !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  background: transparent;
+  border: none;
+  overflow: visible !important;
+}
+
+
+/* CONTENEUR NOTIFICATIONS ET SWITCHEROO */
+
+.navbar .sidebar_top {
+  position: absolute;
+    display: flex !important;
+    flex-direction: row-reverse;
+    right: 15px;
+    align-items: center;
+    gap: 5px;
+    width: auto !important;
+    height: auto !important;
+    margin: 0;
+    padding: 0;
+    overflow: visible !important;
+}
+
+
+
+/* =========================================
+   NOTIFICATIONS
+========================================= */
+
+.navbar #notiffi_button {
+  position: relative;
+  flex-shrink: 0;
+
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  border-radius: 50%;
+}
+
+.navbar #notiffi_button .myface {
+        width: 30px;
+        height: 30px;
+        object-fit: cover;
+        border-radius: 50%;
+}
+
+.navbar .myface-tooltip {
+  top: calc(100% + 5px) !important;
+  bottom: auto !important;
+  left: 50% !important;
+  right: auto !important;
+
+  transform: translateX(-50%);
+}
+
+
+/* Conteneur de l'avatar du compte connecté (couplé avec la class utilitaire ".u-img-square") */
+.myface {
+  --size: 30px;
+  anchor-name: --myface;
+
+  img {
+    border-radius: 50%;
+  }
+}
+
+/* Tooltip "Voir mes notifications" */
+.myface-tooltip {
+  position: absolute;
+  position-anchor: --myface;
+  top: anchor(center);
+  left: calc(anchor(right) + 10px);
+  opacity: 0;
+  transform: scale(0) translateY(-50%);
+  transition: .15s;
+  background-color: var(--neutralDarker);
+  padding: 5px 10px;
+  width: max-content;
+  border-radius: 5px;
+  font-size: var(--little-size);
+}
+
+/* Affiche la tooltip au survol de l'avatar du compte connecté */
+#notiffi_button:hover .myface-tooltip {
+  opacity: 1;
+  transform: scale(1) translateY(-50%);
+}
+
+
+/* =========================================
+   MENU DÉROULANT SWITCHEROO
+========================================= */
+
+.bi.bi-arrow-repeat {
+  display: inline-block;
+  transition: transform .4s ease;
+}
+
+.bi.bi-arrow-repeat:hover {
+  transform: rotate(180deg);
+}
+
+/* CONTENEUR DU BOUTON */
+
+.navbar .nav-switcheroo {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  width: 35px;
+  height: 35px;
+
+  overflow: visible;
+}
+
+
+/* BOUTON D'OUVERTURE */
+
+.navbar .nav-switcheroo-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 35px;
+  height: 35px;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+  border-radius: 5px;
+
+  background: transparent;
+  color: var(--textColor);
+
+  font-size: 16px;
+  cursor: pointer;
+
+  transition: .2s ease;
+}
+
+.navbar .nav-switcheroo-toggle:hover,
+.navbar .nav-switcheroo.active .nav-switcheroo-toggle {
+  color: var(--accentClr);
+}
+
+/* =========================================
+   BOUTONS DE LA SIDEBAR
+========================================= */
+
+.navbar #notiffi_button,
+.navbar .nav-switcheroo-toggle {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 35px;
+  height: 35px;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+
+  color: var(--textColor);
+  cursor: pointer;
+
+  transition: color .2s ease;
+}
+
+
+/* =========================================
+   PASTILLE NOUVEAU MESSAGE PRIVÉ
+========================================= */
+
+.navbar #msgbox {
+  position: relative;
+}
+
+.navbar #msgbox.has-unread-mp::after {
+ content: "";
+    position: absolute;
+    top: 22px;
+    right: 8px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--c1);
+    box-shadow: 0 0 5px var(--c1), 0 0 3px var(--c1);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.navbar #msgbox .unread-mp {
+  display: none !important;
+}
+
+/* ICÔNE SWITCHEROO */
+
+.navbar .nav-switcheroo-toggle > i {
+  display: inline-block;
+  font-size: 16px;
+  line-height: 1;
+}
+
+
+/* INDICATIONS AU SURVOL */
+
+.navbar #notiffi_button .myface-tooltip,
+.navbar .nav-switcheroo-toggle > .nav-label {
+  position: absolute !important;
+
+  top: calc(100% + 5px) !important;
+  bottom: auto !important;
+  left: 50% !important;
+  right: auto !important;
+
+  transform: translate(-50%, -5px) !important;
+
+  width: max-content;
+  height: auto;
+
+  margin: 0;
+  padding: 5px 8px;
+
+  border: none;
+  border-radius: 5px;
+
+  background: var(--neutral);
+  color: var(--textColor);
+  outline: var(--border);
+
+  font-family: var(--font-1);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  z-index: 999;
+  transition: .2s ease;
+}
+
+
+/* ANIMATION AU SURVOL */
+
+.navbar #notiffi_button:hover .myface-tooltip,
+.navbar .nav-switcheroo-toggle:hover > .nav-label,
+.navbar .nav-switcheroo-toggle:focus-visible > .nav-label {
+  opacity: 1;
+  visibility: visible;
+
+  transform: translate(-50%, 0) !important;
+}
+
+
+/* COULEUR AU SURVOL */
+
+.navbar .nav-switcheroo-toggle:hover,
+.navbar .nav-switcheroo.active .nav-switcheroo-toggle {
+  color: var(--accentClr);
+}
+
+
+/* MASQUER LE LABEL SI LE MENU EST OUVERT */
+
+.navbar .nav-switcheroo.active .nav-switcheroo-toggle > .nav-label {
+  opacity: 0;
+  visibility: hidden;
+}
+
+
+/* SUPPRESSION DES ANCIENNES FLÈCHES DU TOOLTIP */
+
+.navbar .myface-tooltip::before,
+.navbar .myface-tooltip::after {
+  display: none;
+}
+
+
+/* MENU DÉROULANT FERMÉ */
+
+.navbar .nav-switcheroo #switcheroo {
+  position: absolute !important;
+
+  top: calc(100% + 10px) !important;
+  right: 0 !important;
+  bottom: auto !important;
+  left: auto !important;
+
+  width: max-content !important;
+  height: auto !important;
+
+  margin: 0 !important;
+  padding: 5px !important;
+
+  background: var(--neutral);
+  outline: var(--border);
+  border-radius: 5px;
+
+  box-shadow: 0 5px 20px #00000020;
+
+  overflow: visible !important;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateY(-5px);
+  transition: .2s ease;
+
+  z-index: 999;
+}
+
+
+/* MENU DÉROULANT OUVERT */
+
+.navbar .nav-switcheroo.active #switcheroo {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transform: translateY(0);
+}
+
+
+/* LISTE VERTICALE DES COMPTES */
+
+.navbar #switcheroo .switcheroo__squircles {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center;
+
+  gap: 5px;
+
+  width: auto !important;
+  height: auto !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  overflow: visible !important;
+}
+
+
+/* MASQUER LE PERSONNAGE CONNECTÉ */
+
+.navbar #switcheroo .switcheroo__squircle.active {
+  display: none !important;
+}
+
+
+/* AVATARS DES COMPTES ASSOCIÉS */
+
+.navbar #switcheroo .switcheroo__squircle {
+  position: relative;
+
+  flex: 0 0 35px;
+
+  width: 35px !important;
+  height: 35px !important;
+
+  margin: 0 !important;
+}
+
+.navbar #switcheroo .switcheroo__avatar {
+  width: 35px !important;
+  height: 35px !important;
+}
+
+.navbar #switcheroo .switcheroo__avatar img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+
+/* BOUTON D'ASSOCIATION D'UN COMPTE */
+
+.navbar #switcheroo .switcheroo__squircle--button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--neutralDarker);
+  color: var(--textColor);
+
+  font-size: 20px;
+  cursor: pointer;
+}
+
+
+/* NOMS DES PERSONNAGES AU SURVOL */
+
+.navbar #switcheroo .switcheroo__popper {
+  position: absolute;
+
+  top: 50% !important;
+  right: calc(100% + 10px) !important;
+  left: auto !important;
+  bottom: auto !important;
+
+  transform: translateY(-50%);
+}
+
+/* BOUTONS DE THÈME ET DE DÉFILEMENT */
+
+.navbar > .sidebar_bottom {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  position:absolute;
+  left:15px;
+  width: auto !important;
+  flex: 0 0 auto !important;
+  gap: 5px;
+}
+
+.navbar > .sidebar_bottom > .button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 35px;
+  width: 35px;
+  height: 35px;
+}
+
+
+/* LIENS DE NAVIGATION */
+
+.navbar > a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 35px !important;
+  width: 35px !important;
+  height: 40px;
+
+  color: var(--textColor);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+
+/* ICÔNES */
+
+.navbar > a > i {
+  display: inline-block;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.navbar > a > i.bi.bi-search{font-size: 14px;}
+
+
+/* NOM DU BOUTON */
+
+.navbar > a > .nav-label {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+
+  transform: translate(-50%, -5px);
+
+  padding: 5px 8px;
+  border-radius: 5px;
+
+  background: var(--neutral);
+  color: var(--textColor);
+  outline: var(--border);
+
+  font-family: var(--font-1);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  z-index: 999;
+  transition: .2s ease;
+}
+
+
+/* SURVOL */
+
+.navbar > a:hover {
+  color: var(--accentClr);
+}
+
+.navbar > a:hover > .nav-label,
+.navbar > a:focus-visible > .nav-label {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+
+/* COMPTEUR DE MESSAGES PRIVÉS */
+
+.navbar > .nav-mp > .unread-mp {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.navbar > .nav-mp > .unread-mp:empty {
+  display: none;
+}
+
+
+
+/* --- 3.2 SIDEBAR ----------------------------- */
+/* --- Templates : overall_footer_begin -------- */
+
+/* ··· STRUCURE DE LA SIDEBAR ··· */
+.sidebar {
+  position: fixed;
+  background-color: var(--neutral);
+  inset: 0;
+  width: max-content;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 15px 10px;
+  z-index: 999;
+}
+
+/* Conteneur des éléments en haut (notiffi, switcheroo) */
+.sidebar_top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px
+}
+
+
+/* ··· PROFIL DE L'UTILISATEUR ··· */
+
+/* Conteneur de l'avatar du compte connecté (ouvre notiffi au clic) */
+#notiffi_button {
+  position: relative;
+  padding-bottom: 10px;
+  border-bottom: var(--border);
+  cursor: pointer;
+}
+
+
+/* Conteneur du nombre de notification non lues */
+.unread_count {
+  position: absolute;
+  right: -7px;
+  bottom: 5px;
+  width: 15px;
+  aspect-ratio: 1/1;
+  background: var(--accentClr);
+  color: var(--neutralDark);
+  border-radius: 50px;
+  outline: 3px solid var(--neutral);
+  display: grid;
+  place-items: center;
+  font-size: var(--little-size);
+  font-weight: 600;
+  scale: 1;
+  opacity: 1;
+  transition: scale ease-out .2s;
+
+  &:empty {
+    position: absolute;
+    scale: 0;
+    opacity: 0;
+    transition: all ease-out .2s;
+  }
+}
+
+/* Pseudo du compte connecté (positionné dans le menu de notiffi) */
+.myname a {
+  font-size: var(--large-size);
+  font-weight: bold;
+}
+
+.myprofile-edit {
+  font-size: var(--little-size);
+}
+
+
+/* --- 3.3 MENU DES NOTIFICATIONS (NOTIFFI) ---- */
+
+/* Cache la toolbar défaut */
+#fa_toolbar {
+  display: none;
+}
+
+/* Menu des notifications  */
+#notiffi_panel {
+  /* taille du Menu */
+  --menuSize: 500px;
+  width: var(--menuSize);
+  position: fixed;
+  z-index: 998;
+  top: 0;
+  height: 100%;
+  left: calc(var(--menuSize) * -1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: start;
+  background: var(--neutral);
+  border-right: 5px solid var(--neutralDark);
+  padding: 15px;
+  padding-left: 70px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all ease .7s;
+
+  /* Affichage au clic */
+  &.open {
+    left: 0;
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+/* Conteneur des notifications */
+.all_notifications {
+  width: 100%;
+  overflow: auto;
+  max-height: 100%;
+  background: var(--neutralDark);
+  padding: 10px;
+  border-radius: 10px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  /* Désactive la barre de défilement dans le contenenur */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Conteneur des notifications VIDE */
+.no_notification {
+  text-align: center;
+  font-style: italic;
+}
+
+/* Conteneur gestion des notifications */
+.notiffi_manage {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Conteneur des bouton d'action des notifications */
+.notiffi_actions {
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+}
+
+/* Apparence d'une notification */
+.notification {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 5px;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  transition: border .2s;
+  animation: notiffiFadeIn 0.3s ease-in-out;
+
+  &:hover {
+    border-color: var(--neutralDarker);
+  }
+
+  /* Notification non lue */
+  &.unread {
+    background-color: var(--neutral);
+  }
+}
+
+/* Animation d'apparition des notifications */
+@keyframes notiffiFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Conteneur des détails de la notification (avatar, icone) */
+.notif_details {
+  position: relative;
+  align-self: start;
+}
+
+/* Conteneur de l'avatar (couplé avec la class utilitaire ".u-img-square") */
+.notif_avatar {
+  --size: 35px;
+  --round: 5px;
+  background: var(--neutral);
+}
+
+/* Icone du type de la notification */
+.notif_icon {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  background: var(--neutral);
+  box-shadow: 0 0 0 3px var(--neutral);
+  width: 18px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+/* Icone lorsque la notification est non lue */
+.notification.unread .notif_icon {
+  color: var(--neutral);
+  background: var(--accentClr);
+}
+
+/* Conteneur du texte et la date de la notification */
+.notif_content {
+  width: 100%;
+}
+
+/* Date de la notification */
+.notif_time {
+  font-size: var(--little-size);
+  opacity: .8;
+  margin-top: 5px;
+}
+
+/* Bouton de suppression de la notification */
+.notif_close {
+  background: transparent;
+  align-self: start;
+  font-size: 18px;
+  line-height: 0;
+  opacity: 0;
+  border-radius: 100px;
+  aspect-ratio: 1;
+  padding: 2px;
+  transition: all .3s;
+}
+
+/* Affiche le bouton de suppression au survol de la notification */
+.notification:hover .notif_close {
+  opacity: 1
+}
+
+/* Alerte d'une notification */
+.notification.alert {
+  position: fixed;
+  width: 400px;
+  align-items: center;
+  z-index: 99;
+  bottom: 10px;
+  right: 10px;
+  background: var(--neutralDarker);
+  transform: translateY(100%);
+  opacity: 0;
+  filter: blur(5px);
+  transition: all .5s ease-in-out;
+
+  /* Animation d'apparition */
+  &.up {
+    transform: translateY(0%);
+    opacity: 1;
+    filter: blur(0);
+    transition: all .5s ease-in-out;
+  }
+}
+
+/* Bouton de fermeture d'une alerte */
+.alert_close {
+  background: var(--neutral);
+  font-size: 18px;
+  line-height: 0;
+  border-radius: 100px;
+  aspect-ratio: 1;
+  padding: 2px;
+}
+
+/* --- 3.4 SWITCHEROO -------------------------- */
+
+/* Conteneur des comptes */
+.switcheroo__squircles {
+  display: flex;
+  flex-direction: column;
+  /* ...: row; pour format horizontal */
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  gap: 10px;
+}
+
+/* Affichage d'un compte */
+.switcheroo__squircle {
+  cursor: pointer;
+  position: relative;
+  width: 35px;
+  aspect-ratio: 1/1;
+  border-radius: 5px;
+
+  /* Affichage du compte connecté */
+  &.active {
+    display: none;
+  }
+}
+
+/* Conteneur de l'avatar */
+.switcheroo__avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+/* Bouton : ajouter un compte */
+.switcheroo__squircle--button {
+  background-color: var(--neutralDarker);
+  font-size: 19px;
+  text-align: center;
+
+  &:hover {
+    color: var(--accentClr);
+  }
+}
+
+/* Tooltip : nom du compte */
+.switcheroo__popper {
+  pointer-events: none;
+  position: absolute;
+  z-index: 99;
+  position-anchor: --switcheroo-avatar;
+  left: calc(anchor(right) + 10px);
+  top: anchor(center);
+  opacity: 0;
+  transform: scale(0) translateY(-50%);
+  transition: .15s;
+  background-color: var(--neutralDarker);
+  color: var(--textColor);
+  padding: 5px 10px;
+  width: max-content;
+  border-radius: 5px;
+  font-size: var(--little-size);
+}
+
+.switcheroo__squircle:hover .switcheroo__popper {
+  opacity: 1;
+  transform: scale(1) translateY(-50%);
+}
+
+/* Aligne le contenu de chaque compte au centre et définit le repère de la tooltip */
+.switcheroo__squircle>*:first-child {
+  /* ne pas retirer : définit l'ancre de l'infobulle */
+  anchor-name: --switcheroo-avatar;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Bouton : suppression du compte enregistré */
+.switcheroo__delete {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: -5px;
+  left: -7px;
+  width: 15px;
+  aspect-ratio: 1/1;
+  background-color: var(--accentClr);
+  color: var(--neutralDark);
+  outline: 3px solid var(--neutral);
+  border-radius: 50px;
+  transform: scale(0);
+  opacity: 0;
+  transition: .2s;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.switcheroo__squircle:hover .switcheroo__delete {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Retire le logo de switcheroo par défaut */
+.switcheroo__logo,
+.switcheroo__divider {
+  display: none;
+}
+
+/* FENETRE DE CONNEXION A SWITCHEROO */
+/* Fond sombre */
+.monomer-overlay {
+  position: fixed;
+  z-index: 999;
+  inset: 0;
+  opacity: 0;
+  transition: 0.2s opacity ease;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Fenêtre de connexion */
+.monomer-modal {
+  position: fixed;
+  z-index: 999;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  width: 100%;
+  padding: 10px;
+  transition: 0.2s opacity ease;
+  border-radius: 10px;
+  background: var(--neutral);
+}
+
+.switcheroo__form {
+  display: grid;
+  gap: 20px;
+  padding: 30px;
+  clear: both;
+}
+
+.switcheroo__form-row {
+  display: grid;
+  text-align: left;
+  gap: 5px;
+}
+
+/* Bouton fermer la fenêtre */
+.monomer-close {
+  float: right;
+
+  &:hover {
+    color: var(--accentClr);
+  }
+}
+
+.monomer-modal.monomer-open,
+.monomer-overlay.monomer-open {
+  opacity: 1;
+}
+
+/* --- 3.5 BOUTON CHANGEMENT DE THEME (EDISON) -- */
+
+/* Bouton */
+@media (prefers-color-scheme: dark) {
+  .theme-toggle .dark {
+    display: none;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .theme-toggle .light {
+    display: none;
+  }
+}
+
+.theme-toggle,
+[data-color-scheme="light"] .theme-toggle .dark,
+[data-color-scheme="dark"] .theme-toggle .light {
+  display: block;
+  width: 100%;
+}
+
+[data-color-scheme="dark"] .theme-toggle .dark,
+[data-color-scheme="light"] .theme-toggle .light {
+  display: none;
+}
