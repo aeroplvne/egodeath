@@ -1,7 +1,12 @@
-@font-face{
-    font-family:game-icons;
-    src:url(game_icons.eot);
-    src:url(game_icons.eot?#iefix) format('eot'),url(game_icons.woff) format('woff'),url(game_icons.ttf) format('truetype')
+@font-face {
+    font-family: "game-icons";
+    src: url("game_icons.eot");
+    src: url("game_icons.eot?#iefix") format("embedded-opentype"),
+         url("game_icons.woff") format("woff"),
+         url("game_icons.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
 }
 .game-icon:before{
     font-family:game-icons !important;
