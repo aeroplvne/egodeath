@@ -1,7 +1,6 @@
 @font-face {
   font-family: "game-icons";
-  src: url("game-icons.woff") format("woff"),
-       url("game-icons.ttf") format("truetype");
+  src: url("https://aeroplvne.github.io/egodeath/game-icons.woff?v=3") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
