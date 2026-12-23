@@ -1,9 +1,10 @@
 @font-face {
-	font-family: "game-icons";
-	src: url("game-icons.eot?b9e2c51ad316#iefix") format("embedded-opentype"),
-		url("game-icons.woff?b9e2c51ad316") format("woff"),
-		url("game-icons.ttf?b9e2c51ad316") format("truetype");
-	font-display: block;
+  font-family: "game-icons";
+  src: url("game-icons.woff") format("woff"),
+       url("game-icons.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
 }
 
 .game-icon {
