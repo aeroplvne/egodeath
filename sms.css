@@ -305,6 +305,10 @@
 /* CONVERSATION */
 
 .sms-mode .sms-topic .sms-conversation {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+
   grid-column: 2;
   grid-row: 2;
 
@@ -313,7 +317,7 @@
   gap: 10px;
 
   min-width: 0;
-  margin: 0;
+  margin: 0
 }
 
 .sms-mode .sms-stream {
@@ -1147,10 +1151,31 @@ color-mix(in srgb, var(--aura) 25%, var(--cate-bg));
   }
 
   .sms-mode .sms-topic .sms-sidebar {
-    grid-column: 1;
-    grid-row: 2;
-    grid-template-rows: auto auto;
-    align-self: start;
+    position: relative;
+  z-index: 20;
+  isolation: isolate;
+
+  grid-column: 1;
+  grid-row: 1 / 4;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: max-content minmax(0, 1fr);
+  gap: 8px;
+
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  margin: 0;
+  padding: 10px;
+  box-sizing: border-box;
+
+  background: var(--neutral);
+  border: var(--border);
+  border-radius: 12px;
+  overflow: visible;
   }
 
   .sms-mode .sms-stat {
