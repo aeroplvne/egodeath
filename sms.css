@@ -41,7 +41,9 @@
 .sms-mode .sms-topic .sms-sidebar {
   grid-column: 1;
   grid-row: 1 / 4;
-
+  position: relative;
+  z-index: 10;
+  overflow: visible;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: max-content minmax(0, 1fr);
@@ -154,7 +156,8 @@
   padding: 10px;
   box-sizing: border-box;
 
-  background: transparent;
+  background: var(--neutral);
+  z-index: 981;
   color: var(--textColor);
 
   border: 0;
@@ -1171,6 +1174,8 @@ color-mix(in srgb, var(--aura) 25%, var(--cate-bg));
   .sms-mode .sms-topic .sms-conversation {
     grid-column: 1;
     grid-row: 3;
+    position: relative;
+    z-index: 1;
   }
 
   .sms-mode .sms-stream {
