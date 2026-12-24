@@ -1,12 +1,6 @@
 /* CONFIGURATION */
 
 .sms-mode .sms-topic {
-  --sms-sidebar-width: 224px;
-  --sms-gap: 20px;
-  --sms-avatar-min: 120px;
-  --sms-avatar-max: 320px;
-  --sms-glow-opacity: 25%;
-  --sms-input-height: 44px;
 
   display: grid;
   grid-template-columns: var(--sms-sidebar-width) minmax(0, 1fr);
@@ -98,8 +92,10 @@
   align-items: stretch;
   gap: 10px;
 
+  width: 100%;
   min-width: 0;
   min-height: 0;
+
   overflow: visible;
 }
 
@@ -219,12 +215,16 @@
 /* PLUS DE DEUX PARTICIPANTS */
 
 .sms-mode .sms-users:has(> .sms-profile:nth-child(3)) .sms-profile {
+  position: relative;
+
   display: block;
-  flex: none;
+  flex: 1 1 0;
 
   width: 100%;
   height: auto;
   min-height: 0;
+
+  margin: 0;
   padding: 0;
 
   background: transparent;
@@ -233,12 +233,23 @@
 }
 
 .sms-mode .sms-users:has(> .sms-profile:nth-child(3)) .sms-profile > img {
+  position: absolute;
+
+  inset: 0;
+
+  display: block;
+
   width: 100% !important;
-  height: var(--sms-avatar-min);
-  min-height: 0;
-  max-height: var(--sms-avatar-max);
+  height: 100% !important;
+
+  min-width: 0;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  max-height: none !important;
 
   object-fit: cover;
+  object-position: center;
+
   border-radius: 10px;
 }
 
