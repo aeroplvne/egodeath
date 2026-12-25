@@ -502,7 +502,7 @@ color-mix(in srgb, var(--navaura) 20%, transparent);
   width: 35px !important;
   height: 40px;
 
-  color: var(--textColor);
+  color: var(--BW);
   text-decoration: none;
   transition: color .2s ease;
 }
