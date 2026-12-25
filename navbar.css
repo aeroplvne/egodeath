@@ -1045,6 +1045,7 @@ color-mix(in srgb, var(--navaura) 20%, transparent);
 [data-color-scheme="light"] .theme-toggle .dark,
 [data-color-scheme="dark"] .theme-toggle .light {
   display: block;
+  font-size:14px;
   width: 100%;
 }
 
